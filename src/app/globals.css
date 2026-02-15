@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0F1117;
+  --color-surface: #1A1D27;
+  --color-surface-hover: #22252F;
+  --color-border: #2A2D37;
+  --color-primary: #4ADE80;
+  --color-primary-hover: #22C55E;
+  --color-secondary: #FB923C;
+  --color-secondary-hover: #F97316;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+
+  --color-easy: #4ADE80;
+  --color-interval: #FB923C;
+  --color-tempo: #EF4444;
+  --color-long-run: #3B82F6;
+  --color-cross-train: #A855F7;
+  --color-rest: #71717A;
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Work Sans", sans-serif;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Pulsing animation for active day */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Confetti animation keyframes */
+@keyframes confetti-fall {
+  0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
